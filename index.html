@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarHub - متجر الخدمات الرقمية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-link"></i>
+                    <span>SolarHub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>أفضل الروابط والأدوات الرقمية</h1>
+            <p>اكتشف مجموعة متنوعة من الأدوات والخدمات الرقمية التي تحتاجها</p>
+            <button class="cta-button" onclick="scrollToProducts()">تسوق الآن</button>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-laptop-code"></i>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2>منتجاتنا المميزة</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be displayed here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>الإجمالي: <span id="cart-total">0</span> ريال</strong>
+            </div>
+            
+            <!-- اختيار طريقة الدفع -->
+            <div id="payment-methods" style="margin-top: 15px; display: none;">
+                <h4 style="margin-bottom: 15px; text-align: center; color: #333;">اختر طريقة الدفع:</h4>
+                
+                <!-- البطاقة الائتمانية -->
+                <div class="payment-option" onclick="selectPaymentMethod('card')" style="border: 2px solid #e9ecef; border-radius: 10px; padding: 15px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 10px;">💳</span>
+                            <div>
+                                <strong>بطاقة ائتمانية</strong>
+                                <p style="margin: 0; font-size: 0.9rem; color: #666;">فيزا و ماستركارد</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" value="card" style="transform: scale(1.2);">
+                    </div>
+                </div>
+                
+                <!-- Apple Pay -->
+                <div class="payment-option" onclick="selectPaymentMethod('apple')" style="border: 2px solid #e9ecef; border-radius: 10px; padding: 15px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 10px;">🍎</span>
+                            <div>
+                                <strong>Apple Pay</strong>
+                                <p style="margin: 0; font-size: 0.9rem; color: #666;">دفع سريع وآمن</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" value="apple" style="transform: scale(1.2);">
+                    </div>
+                </div>
+                
+                <!-- Google Pay -->
+                <div class="payment-option" onclick="selectPaymentMethod('google')" style="border: 2px solid #e9ecef; border-radius: 10px; padding: 15px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center;">
+                            <span style="font-size: 1.5rem; margin-left: 10px;">🟦</span>
+                            <div>
+                                <strong>Google Pay</strong>
+                                <p style="margin: 0; font-size: 0.9rem; color: #666;">دفع بحساب Google</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="payment" value="google" style="transform: scale(1.2);">
+                    </div>
+                </div>
+                
+                <!-- نموذج الدفع -->
+                <div id="card-container" style="display: none; margin-bottom: 15px;"></div>
+                
+                <!-- زر الدفع -->
+                <button id="pay-button" class="checkout-btn" style="display: none; width: 100%; padding: 15px; font-size: 1.1rem; font-weight: bold;">
+                    ادفع الآن
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SolarHub</h3>
+                    <p>متجرك الموثوق للأدوات والخدمات الرقمية</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <p><i class="fas fa-envelope"></i> info@solarhub.com</p>
+                    <p><i class="fas fa-phone"></i> +966 50 123 4567</p>
+                    <p><a href="https://discord.gg/s-3" target="_blank" style="color: #5865F2; text-decoration: none;"><i class="fab fa-discord"></i> discord.gg/s-3</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SolarHub. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Square SDK -->
+    <script type="application/javascript" src="https://sandbox-web.squarecdn.com/v1/square.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
